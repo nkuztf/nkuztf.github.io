@@ -1,0 +1,87 @@
+/* The grayscale view and the composite share the same lossless alpha channel. */
+.matte-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(5px, 1.2vw, 12px);
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.matte-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.matte-strip .alpha { background: #000; }
+.matte-strip .preview {
+  display: block;
+  background: var(--backdrop, #b8dfd0);
+  border-radius: 6px;
+}
+.matte-strip .preview img {
+  -webkit-mask: var(--matte) center / cover no-repeat;
+  mask: var(--matte) center / cover no-repeat;
+}
+.matte-strip .caption { display: block; margin-top: 6px; }
+.curls { --matte: url("matting/curls-alpha.webp"); }
+.jacket { --matte: url("matting/jacket-alpha.webp"); }
+.card .matte-strip {
+  margin: 23px 0;
+  text-decoration: none;
+  font-size: 12px;
+  gap: 7px;
+}
+.card .matte-strip:hover { color: var(--green); }
+.matte-examples {
+  margin: 0 0 40px;
+  padding: 0 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.matte-examples h2 { margin: 4px 0 12px; }
+.matte-examples .matte-strip { margin: 20px 0 0; }
+.matte-examples .small { margin: 12px 0 0; }
+.matte-background {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 18px 0;
+}
+.matte-background > span { margin-right: 5px; }
+.matte-background label {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.matte-background input {
+  margin: 0;
+  appearance: none;
+  background: var(--swatch);
+  border: 1px solid #132b2b25;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.matte-background label:has(:checked) { border-color: var(--green); color: var(--green); }
+.matte-background label:focus-within { outline: 2px solid var(--orange); outline-offset: 2px; }
+.matte-examples { --mint: #b8dfd0; --sand: #f5d7a6; --slate: #394456; }
+.matte-background .mint { --swatch: var(--mint); }
+.matte-background .sand { --swatch: var(--sand); }
+.matte-background .slate { --swatch: var(--slate); }
+.matte-examples:has(.sand input:checked) { --backdrop: var(--sand); }
+.matte-examples:has(.slate input:checked) { --backdrop: var(--slate); }
+@media (max-width: 480px) {
+  .matte-background > span { width: 100%; }
+  .matte-strip, .card .matte-strip { font-size: 11px; }
+}

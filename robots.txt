@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /archive/
+Sitemap: https://nkuztf.github.io/sitemap.xml
