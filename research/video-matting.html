@@ -24,8 +24,64 @@
 <h1><span lang="en">High-resolution video portrait matting</span><span lang="zh-CN">高分辨率视频人像抠图</span></h1>
 <p class="status"><span lang="en">First-author submission · CVPR 2027 · Under review</span><span lang="zh-CN">第一作者 · 已投稿 CVPR 2027 · 在审</span></p>
 <p><span lang="en">Hair and soft boundaries often flicker when a person moves. I study how local geometry helps preserve the transition between foreground and background and keep it stable across frames.</span><span lang="zh-CN">人物运动时，发丝与半透明边缘容易闪烁。我研究如何利用局部几何结构还原前景到背景的透明度过渡，并保持相邻帧之间的连贯性。</span></p>
-<section id="examples" class="matte-examples">
-  <h2><span lang="en">Video matting examples</span><span lang="zh-CN">视频抠图样例</span></h2>
+<section id="examples" class="details">
+  <h2><span lang="en">Hair and eyeglass frames</span><span lang="zh-CN">发丝与镜框细节</span></h2>
+  <p><span lang="en">Red boxes mark the enlarged regions. Compare the alpha mattes along curls, fine strands and the rim of the glasses.</span><span lang="zh-CN">红框内的区域放大后，可对比各方法还原卷发间隙、细发与镜框边缘的效果。</span></p>
+  <figure class="comparison" style="--x:11.62%;--y:22.72%;--size:17.54%">
+    <div class="reference">
+      <div class="input"><span class="cell-label"><span lang="en">Frame</span><span lang="zh-CN">原始帧</span></span><span class="marked"><img width="1079" height="1080" src="../assets/matting/wind-input.jpg" alt="Curly hair against the sky"></span></div>
+      <div class="detail"><span class="cell-label"><span lang="en">Detail</span><span lang="zh-CN">局部放大</span></span><img width="160" height="160" src="../assets/matting/wind-detail.png" alt="Enlarged region — curly hair against the sky"></div>
+      <div class="reference"><span class="cell-label"><span lang="en">Ground truth</span><span lang="zh-CN">真实标注</span></span><img width="160" height="160" src="../assets/matting/wind-reference.png" alt="Ground truth alpha matte — curly hair against the sky"></div>
+    </div>
+    <div class="predictions">
+      <div class="ours"><span class="cell-label"><span lang="en">Ours</span><span lang="zh-CN">本方法</span></span><img width="160" height="160" src="../assets/matting/wind-ours.png" alt="Our alpha matte — curly hair against the sky"></div>
+      <div class="vm"><span class="cell-label">VideoMaMa</span><img width="160" height="160" src="../assets/matting/wind-vm.png" alt="VideoMaMa alpha matte — curly hair against the sky"></div>
+      <div class="ma"><span class="cell-label">MatAnyone</span><img width="160" height="160" src="../assets/matting/wind-ma.png" alt="MatAnyone alpha matte — curly hair against the sky"></div>
+      <div class="ma2"><span class="cell-label">MatAnyone 2</span><img width="160" height="160" src="../assets/matting/wind-ma2.png" alt="MatAnyone 2 alpha matte — curly hair against the sky"></div>
+    </div>
+  </figure>
+  <figure class="comparison" style="--x:81.21%;--y:26.42%;--size:13.84%">
+    <div class="reference">
+      <div class="input"><span class="cell-label"><span lang="en">Frame</span><span lang="zh-CN">原始帧</span></span><span class="marked"><img width="1078" height="1080" src="../assets/matting/hair-input.jpg" alt="Wisps of red hair against a pale background"></span></div>
+      <div class="detail"><span class="cell-label"><span lang="en">Detail</span><span lang="zh-CN">局部放大</span></span><img width="120" height="120" src="../assets/matting/hair-detail.png" alt="Enlarged region — wisps of red hair against a pale background"></div>
+      <div class="reference"><span class="cell-label"><span lang="en">Ground truth</span><span lang="zh-CN">真实标注</span></span><img width="120" height="120" src="../assets/matting/hair-reference.png" alt="Ground truth alpha matte — wisps of red hair against a pale background"></div>
+    </div>
+    <div class="predictions">
+      <div class="ours"><span class="cell-label"><span lang="en">Ours</span><span lang="zh-CN">本方法</span></span><img width="120" height="120" src="../assets/matting/hair-ours.png" alt="Our alpha matte — wisps of red hair against a pale background"></div>
+      <div class="vm"><span class="cell-label">VideoMaMa</span><img width="120" height="120" src="../assets/matting/hair-vm.png" alt="VideoMaMa alpha matte — wisps of red hair against a pale background"></div>
+      <div class="ma"><span class="cell-label">MatAnyone</span><img width="120" height="120" src="../assets/matting/hair-ma.png" alt="MatAnyone alpha matte — wisps of red hair against a pale background"></div>
+      <div class="ma2"><span class="cell-label">MatAnyone 2</span><img width="120" height="120" src="../assets/matting/hair-ma2.png" alt="MatAnyone 2 alpha matte — wisps of red hair against a pale background"></div>
+    </div>
+  </figure>
+  <figure class="comparison" style="--x:25.39%;--y:34.08%;--size:16.68%">
+    <div class="reference">
+      <div class="input"><span class="cell-label"><span lang="en">Frame</span><span lang="zh-CN">原始帧</span></span><span class="marked"><img width="1077" height="1080" src="../assets/matting/glasses-input.jpg" alt="A thin eyeglass frame beside a woman’s eye"></span></div>
+      <div class="detail"><span class="cell-label"><span lang="en">Detail</span><span lang="zh-CN">局部放大</span></span><img width="150" height="150" src="../assets/matting/glasses-detail.jpg" alt="Enlarged region — a thin eyeglass frame beside a woman’s eye"></div>
+      <div class="reference"><span class="cell-label"><span lang="en">Ground truth</span><span lang="zh-CN">真实标注</span></span><img width="150" height="150" src="../assets/matting/glasses-reference.jpg" alt="Ground truth alpha matte — a thin eyeglass frame beside a woman’s eye"></div>
+    </div>
+    <div class="predictions">
+      <div class="ours"><span class="cell-label"><span lang="en">Ours</span><span lang="zh-CN">本方法</span></span><img width="150" height="150" src="../assets/matting/glasses-ours.jpg" alt="Our alpha matte — a thin eyeglass frame beside a woman’s eye"></div>
+      <div class="vm"><span class="cell-label">VideoMaMa</span><img width="150" height="150" src="../assets/matting/glasses-vm.png" alt="VideoMaMa alpha matte — a thin eyeglass frame beside a woman’s eye"></div>
+      <div class="ma"><span class="cell-label">MatAnyone</span><img width="150" height="150" src="../assets/matting/glasses-ma.jpg" alt="MatAnyone alpha matte — a thin eyeglass frame beside a woman’s eye"></div>
+      <div class="ma2"><span class="cell-label">MatAnyone 2</span><img width="150" height="150" src="../assets/matting/glasses-ma2.jpg" alt="MatAnyone 2 alpha matte — a thin eyeglass frame beside a woman’s eye"></div>
+    </div>
+  </figure>
+</section>
+<section class="sequences">
+  <h2><span lang="en">Matting in motion</span><span lang="zh-CN">运动中的人像抠图</span></h2>
+  <figure>
+    <figcaption><h3><span lang="en">With a first-frame mask</span><span lang="zh-CN">首帧掩码引导</span></h3><a href="../assets/matting/guided.jpg" target="_blank" rel="noopener"><span lang="en">Full size</span><span lang="zh-CN">查看原图</span> ↗</a></figcaption>
+    <p><span lang="en">The red overlay shows the mask supplied to the model. The green composites show hair in motion and people moving past one another.</span><span lang="zh-CN">左列红色区域是首帧前景掩码。右侧展示头发甩动和多人交错运动时的合成效果。</span></p>
+    <a href="../assets/matting/guided.jpg" target="_blank" rel="noopener"><img width="2922" height="1370" src="../assets/matting/guided.jpg" alt="Guided matting on real videos with windswept hair, runners and dancers"></a>
+  </figure>
+  <figure>
+    <figcaption><h3><span lang="en">Without a reference mask</span><span lang="zh-CN">无掩码引导</span></h3><a href="../assets/matting/unguided.jpg" target="_blank" rel="noopener"><span lang="en">Full size</span><span lang="zh-CN">查看原图</span> ↗</a></figcaption>
+    <p><span lang="en">The red overlay only identifies the subjects here. The model separates them from the background without a reference mask.</span><span lang="zh-CN">模型不使用参考掩码。左列红色仅标示人物，右侧展示跑跳、转身和滑行时的人物轮廓。</span></p>
+    <a href="../assets/matting/unguided.jpg" target="_blank" rel="noopener"><img width="2922" height="1370" src="../assets/matting/unguided.jpg" alt="Matting without reference masks during jumps, running, dancing and skating"></a>
+  </figure>
+</section>
+<section id="composites" class="matte-examples">
+  <h2><span lang="en">Interactive compositing</span><span lang="zh-CN">交互式换背景</span></h2>
   <p><span lang="en">Each row shows a frame from a CRGNN clip, its predicted alpha matte and a composite. White in the matte keeps the foreground, black reveals the background, and gray blends the two.</span><span lang="zh-CN">每行依次展示 CRGNN 视频帧、预测透明度图与合成结果。透明度图中，白色保留前景，黑色显示背景，灰色表示两者的混合。</span></p>
   <fieldset class="palette"><legend><span lang="en">Background</span><span lang="zh-CN">背景颜色</span></legend><label class="sky"><input type="radio" name="background" value="sky" checked><span lang="en">Blue</span><span lang="zh-CN">浅蓝</span></label><label class="sand"><input type="radio" name="background" value="sand" ><span lang="en">Sand</span><span lang="zh-CN">沙色</span></label><label class="slate"><input type="radio" name="background" value="slate" ><span lang="en">Slate</span><span lang="zh-CN">深灰</span></label></fieldset>
   <span class="strip jacket">
@@ -38,16 +94,6 @@
       <span><img width="900" height="900" class="alpha" src="../assets/matting/curls-alpha.webp" alt="Predicted alpha matte along the curls"><span lang="en">Alpha matte</span><span lang="zh-CN">透明度图</span></span>
       <span><span class="composite"><img width="900" height="900" src="../assets/matting/curls.webp" alt="Foreground on a new background"></span><span lang="en">Composite</span><span lang="zh-CN">合成结果</span></span>
     </span>
-</section>
-<section>
-  <h2><span lang="en">Evaluation</span><span lang="zh-CN">评测结果</span></h2>
-  <p><span lang="en">Results on VideoMatte with a first-frame foreground mask. Lower values indicate smaller errors in opacity (MSE), gradients (Grad) and temporal consistency (dtSSD).</span><span lang="zh-CN">在 VideoMatte 上使用首帧前景掩码引导。MSE、Grad 和 dtSSD 分别衡量透明度均方误差、梯度误差与时序一致性误差，均为越低越好。</span></p>
-  <table><thead><tr><th><span lang="en">Model</span><span lang="zh-CN">模型</span></th><th><span lang="en">Backbone</span><span lang="zh-CN">主干</span></th><th>MSE ↓</th><th>Grad ↓</th><th>dtSSD ↓</th></tr></thead><tbody>
-<tr><th scope="row">MatAnyone 2</th><td>ResNet-50</td><td>0.28</td><td>3.45</td><td>1.15</td></tr>
-<tr><th scope="row"><span lang="en">Our model</span><span lang="zh-CN">本方法</span></th><td>DINOv3-B</td><td>0.23</td><td>3.08</td><td>1.08</td></tr>
-</tbody><tfoot><tr><th scope="row" colspan="2"><span lang="en">Error reduction</span><span lang="zh-CN">误差降幅</span></th><td>17.9%</td><td>10.7%</td><td>6.1%</td></tr></tfoot></table>
-  <p><span lang="en">The models use different backbones. In a controlled ablation on YouTubeMatte, adding the spatial and temporal components to the baseline reduced Grad from 6.36 to 4.40 and dtSSD from 1.49 to 1.37.</span><span lang="zh-CN">两种模型的主干不同。在 YouTubeMatte 上固定主干和训练设置做消融实验时，加入空间与时间建模后，Grad 从 6.36 降至 4.40，dtSSD 从 1.49 降至 1.37。</span></p>
-  <p class="sources"><span lang="en">Tables 1 and 2 of the submitted manuscript.</span><span lang="zh-CN">数据来自在审论文的表 1 和表 2。</span></p>
 </section>
 </main>
 <footer class="wrap"><span>© 2026 Ting-Feng Zhao</span><a href="#main"><span lang="en">Back to top</span><span lang="zh-CN">返回顶部</span> ↑</a></footer>

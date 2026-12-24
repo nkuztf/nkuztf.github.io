@@ -49,8 +49,11 @@ def main():
         assert 'assets/language.js' in current and 'lang="zh-CN"' in current
         assert '2112529@mail' not in current
     assert (ROOT/'assets/language.js').exists()
-    assert 'Under review' in vm and 'different backbones' in vm
-    assert '17.9%' in vm and '6.36' in vm
+    assert 'Under review' in vm and '<table' not in vm
+    assert vm.count('<figure class="comparison"') == 3
+    assert 'matting/guided.jpg' in vm and 'matting/unguided.jpg' in vm
+    assert 'id="composites"' in vm and 'class="palette"' in vm
+    assert 'class="sources"' in cl and 'Flickr30k' in cl
     assert not (ROOT/'CNAME').exists(), 'Unexpected custom domain'
     print(f'Validated {len(docs)} current HTML pages, metadata, assets and anchors.')
 if __name__=='__main__':main()

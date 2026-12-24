@@ -24,6 +24,7 @@ img {display:block;max-width:100%}
 svg {width:1.18em;height:1.18em;flex:none}
 .wrap {max-width:960px;width:calc(100% - 88px);margin-inline:auto}
 .skip {position:fixed;z-index:3;background:white;top:12px;left:16px;transform:translateY(-200%);padding:6px}
+.skip:not(:focus) {clip-path:inset(50%)}
 .skip:focus {transform:none}
 nav,.navlinks,.links,.links a,.lang,.paper-links,footer {display:flex;align-items:center}
 nav,.links,.paper-links,.more,footer,.sources,.status,time,.strip {font:500 14px/1.5 var(--ui)}

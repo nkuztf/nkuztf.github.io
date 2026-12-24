@@ -26,7 +26,7 @@
 <p><span lang="en">I compare additive and multiplicative weight updates in multimodal instruction tuning. After each training stage, I evaluate the model on all tasks it has seen to separate new learning from changes in earlier skills.</span><span lang="zh-CN">我比较多模态指令微调中的加性与乘性权重更新。每学完一个任务，我都会复测所有已学任务，分别观察新任务的学习效果与旧任务的表现变化。</span></p>
 <section id="examples">
   <h2><span lang="en">Before and after caption training</span><span lang="zh-CN">图像描述训练前后</span></h2>
-  <p><span lang="en">These examples come from one UCIT run using LLaVA and HiRA. The two checkpoints were saved immediately before and after fine-tuning on Flickr30k captions.</span><span lang="zh-CN">以下样例来自一次使用 LLaVA 与 HiRA 的 UCIT 实验。对比的是用 Flickr30k 进行图像描述微调前后的两个模型检查点。</span></p>
+  <p><span lang="en">In this UCIT experiment, I compared LLaVA’s responses to the same questions before and after fine-tuning on Flickr30k captions.</span><span lang="zh-CN">在这次 UCIT 实验中，我用 Flickr30k 微调 LLaVA 的图像描述能力，并在微调前后用相同的图片和问题复测旧任务。</span></p>
   <div class="examples">
     <article>
       <img src="../assets/tasks/hen.webp" width="387" height="500" alt="A white origami hen on a yellow background">
@@ -62,7 +62,6 @@
 <section>
   <h2><span lang="en">Measuring retention</span><span lang="zh-CN">如何衡量旧任务保持能力</span></h2>
   <p><span lang="en">For each earlier task, I compare its score immediately after learning it with its score after the final task. Averaging these differences gives backward transfer (BWT). A negative value means that performance declined on average.</span><span lang="zh-CN">对每个旧任务，用最后一个阶段的得分减去刚学完该任务时的得分。将这些差值取平均，得到后向迁移指标（BWT）。负值表示旧任务的平均表现有所下降。</span></p>
-  <p class="sources"><span lang="en">Method</span><span lang="zh-CN">参考方法</span> · <a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/48c368f105e8145b945227b73255635a-Abstract-Conference.html">HiRA (ICLR 2025)</a></p>
 </section>
 </main>
 <footer class="wrap"><span>© 2026 Ting-Feng Zhao</span><a href="#main"><span lang="en">Back to top</span><span lang="zh-CN">返回顶部</span> ↑</a></footer>
