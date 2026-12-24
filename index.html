@@ -1,19 +1,88 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ting-Feng Zhao@nku</title><meta name="description" content="Ting-Feng Zhao, Nankai University. Research in multimodal continual adaptation and high-resolution video portrait matting."><meta name="author" content="Ting-Feng Zhao"><meta name="theme-color" content="#17614e"><link rel="canonical" href="https://nkuztf.github.io/"><meta property="og:title" content="Multimodal Learning &amp; Video Vision · Ting-Feng Zhao"><meta property="og:description" content="Ting-Feng Zhao, Nankai University. Research in multimodal continual adaptation and high-resolution video portrait matting."><meta property="og:type" content="website"><meta property="og:url" content="https://nkuztf.github.io/"><link rel="icon" type="image/png" href="./assets/portrait.png"><link rel="stylesheet" href="./assets/site.css"><link rel="stylesheet" href="./assets/matting.css"><link rel="stylesheet" href="./assets/tasks.css"></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="wordmark" href="./index.html">TING-FENG ZHAO <span aria-hidden="true" style="color:var(--orange)">✳</span></a><div class="navlinks"><a href="./index.html#research">Research</a><a href="./index.html#publications">Publications</a><a href="./index.html#background">Background</a><a href="mailto:2112529@mail.nankai.edu.cn">Contact ↗</a></div></nav></header><main id="main" class="wrap"><div class="hero"><div><div class="eyebrow">Multimodal learning · Video vision</div><h1>Ting-Feng Zhao <span class="cn-name" lang="zh-CN">赵廷枫</span></h1><p class="lead">Learning across tasks.<br><span style="color:var(--green)">Understanding visual detail.</span></p><p class="intro muted">I am a master's student in Computer Science at <a href="https://www.nankai.edu.cn/">Nankai University</a>, advised by <a href="https://dengpingfan.github.io/">Prof. Deng-Ping Fan</a>. My research focuses on continual adaptation of multimodal models and high-resolution video portrait matting.</p><p class="small">I build models and experiments to study what changes, what is retained, and how to measure the difference.</p><div class="actions"><a class="button primary" href="mailto:2112529@mail.nankai.edu.cn">Email me ↗</a><a class="button" href="assets/resume.pdf" download="Ting-Feng-Zhao-CV.pdf" type="application/pdf">Download CV ↓</a><a class="button" href="https://github.com/2112529">GitHub ↗</a></div></div><div class="photo"><img class="portrait" src="assets/portrait.png" width="224" height="292" alt="Portrait of Ting-Feng Zhao"><div class="portrait-note">M.Sc. student · Class of 2028</div></div></div>
-<div class="summary-strip"><div><strong>Nankai University</strong><span>Computer Science · M.Sc. 2025–2028</span></div><div><strong>Two research directions</strong><span>Multimodal adaptation &amp; video matting</span></div><div><strong>Research &amp; implementation</strong><span>Model design · evaluation · reproducibility</span></div></div>
-<section id="research"><div class="section-head"><h2>Research in focus</h2><p>Questions, contributions, and evidence.</p></div><div class="cards"><article class="card no-bg"><span class="badge">01 / ONGOING EXPLORATION</span><h3>Continual adaptation<br>of multimodal models</h3><p>Can a model learn to describe photos while retaining its recognition and counting skills?</p>
-<a class="task-strip" href="research/continual-learning.html#examples" aria-label="Compare predictions on three tasks before and after caption training">
-  <span><img src="assets/tasks/hen.webp" width="387" height="500" alt="A white origami hen on a yellow background">Recognition</span>
-  <span><img src="assets/tasks/shapes.webp" width="480" height="320" alt="Four cubes, a red cylinder and a blue sphere">Visual math</span>
-  <span><img src="assets/tasks/surfer.webp" width="500" height="357" alt="A surfer riding a breaking wave">Captioning</span>
-</a>
-<p>I retest earlier tasks as LLaVA learns new ones. Building on HiRA, I study how constraints on weight updates and combinations of additive and multiplicative adapters affect what the model retains.</p><a class="arrow" href="research/continual-learning.html">Read the research notes ↗</a></article><article class="card"><span class="badge amber">02 / FIRST-AUTHOR SUBMISSION</span><h3>High-resolution<br>video portrait matting</h3><p>How can local alpha geometry help recover fine structures consistently across frames?</p>
-<a class="matte-strip curls" href="research/video-matting.html#examples" aria-label="View portrait matting examples">
-  <span><img src="assets/matting/curls.webp" width="900" height="900" alt="A woman with dark curls against a blue sky"><span class="caption">Input</span></span>
-  <span><img class="alpha" src="assets/matting/curls-alpha.webp" width="900" height="900" alt="Predicted opacity along the curls, with gaps between strands"><span class="caption">Alpha</span></span>
-  <span><span class="preview"><img src="assets/matting/curls.webp" width="900" height="900" alt="The same portrait on a solid background"></span><span class="caption">Composite</span></span>
-</a>
-<p>A geometry-aware approach to fine hair and transition regions, with complementary spatial and temporal supervision. Evaluated through matched ablations and benchmark comparisons.</p><a class="arrow" href="research/video-matting.html">Explore the study ↗</a></article></div><details lang="zh-CN"><summary>中文研究简介</summary><p>我的研究围绕两个问题展开：多模态模型如何在学习新任务时保持已有能力，以及视频人像抠图如何兼顾精细边界与跨帧稳定性。前者已实现适配后端、更新约束和训练验证，完整基准效果仍在评估。后者已完成方法实现、对比与消融实验，第一作者论文已投稿 CVPR 2027，目前在审。</p></details></section>
-<section id="publications"><div class="section-head"><h2>Selected research outputs</h2><p>Published work and submissions are listed separately.</p></div><article class="paper"><div class="year">2027</div><div><h3>Video portrait matting</h3><p><strong>First-author submission to CVPR 2027 · Under review</strong></p><p class="muted">Local alpha geometry, fine-structure reconstruction, and temporal consistency.</p><p><a href="research/video-matting.html">Research overview ↗</a></p></div></article><article class="paper"><div class="year">2025</div><div><h3>Remote sensing tuning: A survey</h3><p>Dongshuo Yin, <strong>Ting-Feng Zhao</strong>, Deng-Ping Fan, Shutao Li, Bo Du, Xian Sun, Shi-Min Hu</p><p class="muted">Computational Visual Media, 11(5), 897–937 · Published · Second author</p><p><a href="https://doi.org/10.26599/CVM.2025.9450490">Paper / DOI ↗</a> &nbsp; <a href="https://github.com/DongshuoYin/Remote-Sensing-Tuning-A-Survey">Survey repository ↗</a></p></div></article></section>
-<section id="background" class="two-col"><div><h2>Education</h2><div class="entry"><time>2025.09 — 2028.06 (expected)</time><p><strong>Nankai University · M.Sc.</strong></p><p>Computer Science and Technology</p></div><div class="entry"><time>2021.09 — 2025.06</time><p><strong>Nankai University · B.Eng.</strong></p><p>Computer Science and Technology</p></div></div><div><h2>Service &amp; awards</h2><div class="entry"><time>2026</time><p><strong>CVPR Outstanding Reviewer</strong></p><p>Nankai University Academic Scholarship</p></div><div class="entry"><time>2025 / 2024</time><p>Nankai Outstanding Graduate · Outstanding Thesis · Mingshan Yunneng Scholarship (2025)</p><p>Nankai Gongneng Scholarship (2024)</p></div></div></section><section id="contact" class="contact"><h2>Let's talk research.</h2><p>I welcome conversations about multimodal adaptation, continual learning, and video vision.</p><a href="mailto:2112529@mail.nankai.edu.cn">2112529@mail.nankai.edu.cn ↗</a></section></main><footer class="wrap footer"><span>© 2026 Ting-Feng Zhao · 赵廷枫</span><span>Last updated December 23, 2026 · <a href="https://github.com/nkuztf/nkuztf.github.io">Source on GitHub</a></span></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ting-Feng Zhao@NKU</title>
+  <meta name="description" content="Ting-Feng Zhao, Nankai University. Continual learning in multimodal models and high-resolution video portrait matting.">
+  <meta name="author" content="Ting-Feng Zhao">
+  <meta name="theme-color" content="#1f3a68">
+  <link rel="canonical" href="https://nkuztf.github.io/">
+  <meta property="og:title" content="Ting-Feng Zhao@NKU">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nkuztf.github.io/">
+  <meta property="og:description" content="Ting-Feng Zhao, Nankai University. Continual learning in multimodal models and high-resolution video portrait matting.">
+  <link rel="icon" type="image/jpeg" href="assets/ting-feng-zhao.jpg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/matting.css">
+  <script src="assets/language.js"></script>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳至正文</span></a>
+<header><nav class="wrap" aria-label="Navigation"><div class="navlinks"><a href="#research"><span lang="en">Research</span><span lang="zh-CN">科研经历</span></a><a href="#publications"><span lang="en">Publications</span><span lang="zh-CN">论文发表</span></a><a href="#background"><span lang="en">Education</span><span lang="zh-CN">教育背景</span></a><a href="#awards"><span lang="en">Honors</span><span lang="zh-CN">荣誉和奖项</span></a></div><button class="lang" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span lang="en">中文</span><span lang="zh-CN">English</span></button></nav></header>
+<main id="main" class="wrap home">
+<section class="profile" id="contact" aria-labelledby="name">
+  <div class="bio">
+    <h1 id="name"><span lang="en">Ting-Feng Zhao <small>赵廷枫</small></span><span lang="zh-CN">赵廷枫 <small>Ting-Feng Zhao</small></span></h1>
+    <p><span lang="en">I’m a master’s student at </span><span lang="zh-CN">我在</span><a href="https://www.nankai.edu.cn/"><span lang="en">Nankai University</span><span lang="zh-CN">南开大学</span></a><span lang="en">, advised by Prof. </span><span lang="zh-CN">计算机学院攻读硕士学位，导师为</span><a href="https://dengpingfan.github.io/pages/People.html"><span lang="en">Deng-Ping Fan</span><span lang="zh-CN">范登平</span></a><span lang="en">.</span><span lang="zh-CN">教授。</span></p>
+    <p><span lang="en">I study continual learning in multimodal models and video portrait matting.</span><span lang="zh-CN">研究方向为多模态大模型持续学习与高分辨率视频人像抠图。</span></p>
+    <div class="links">
+      <a class="email" href="mailto:ztf@mail.nankai.edu.cn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M3 6l9 7 9-7"/></svg>ztf@mail.nankai.edu.cn</a>
+      <a href="https://github.com/2112529"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21v-3.5c-4 1.1-4.1-1.9-6-2.5M15 21v-3.3c0-1.1-.3-1.7-.8-2.1 3-.4 6-1.4 6-6.2a5 5 0 0 0-1.4-3.5c.2-.8.3-1.9-.1-3.5-1.8 0-3.5 1-4.2 1.6a14 14 0 0 0-5 0c-.7-.6-2.4-1.6-4.2-1.6-.4 1.6-.3 2.7-.1 3.5a5 5 0 0 0-1.4 3.5c0 4.8 3 5.8 6 6.2-.5.4-.8 1.2-.8 2.1"/></svg>GitHub</a>
+      <a href="assets/resume.pdf" download="Ting-Feng-Zhao-CV.pdf" type="application/pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span lang="en">CV (Chinese)</span><span lang="zh-CN">下载简历</span></a>
+    </div>
+  </div>
+  <img class="portrait" src="assets/ting-feng-zhao.jpg" alt="Ting-Feng Zhao 赵廷枫" width="160" height="216" fetchpriority="high">
+</section>
+<section id="research">
+  <h2><span lang="en">Research</span><span lang="zh-CN">科研经历</span></h2>
+  <article class="study">
+    <a class="figure" href="research/continual-learning.html#examples"><span class="strip tasks"><span><img src="assets/tasks/hen.webp" width="387" height="500" alt="A white origami hen on a yellow background"><span lang="en">Recognition</span><span lang="zh-CN">物体识别</span></span><span><img src="assets/tasks/shapes.webp" width="480" height="320" alt="Four cubes, a cylinder and a sphere"><span lang="en">Visual arithmetic</span><span lang="zh-CN">视觉算术</span></span><span><img src="assets/tasks/surfer.webp" width="500" height="357" alt="A surfer riding a wave"><span lang="en">Captioning</span><span lang="zh-CN">图像描述</span></span></span></a>
+    <div class="copy">
+      <h3><a href="research/continual-learning.html"><span lang="en">Continual learning in multimodal models</span><span lang="zh-CN">多模态大模型持续学习</span></a></h3>
+      <p><span lang="en">I compare object recognition and counting before and after fine-tuning a model to describe images.</span><span lang="zh-CN">在模型学习图像描述前后，我用相同的图像和问题复测物体识别与计数，分析旧任务表现的变化。</span></p>
+      <a class="more" href="research/continual-learning.html"><span lang="en">Compare predictions</span><span lang="zh-CN">查看微调前后的预测</span><span class="arrow" aria-hidden="true"> →</span></a>
+    </div>
+  </article>
+  <article class="study">
+    <a class="figure" href="research/video-matting.html#examples"><span class="strip jacket">
+      <span><img width="900" height="900" src="assets/matting/jacket.webp" alt="A red hat and yellow jacket"><span lang="en">Frame</span><span lang="zh-CN">原始帧</span></span>
+      <span><img width="900" height="900" class="alpha" src="assets/matting/jacket-alpha.webp" alt="Predicted alpha matte for the hat, hair and jacket"><span lang="en">Alpha matte</span><span lang="zh-CN">透明度图</span></span>
+      <span><span class="composite"><img width="900" height="900" src="assets/matting/jacket.webp" alt="Foreground on a new background"></span><span lang="en">Composite</span><span lang="zh-CN">合成结果</span></span>
+    </span></a>
+    <div class="copy">
+      <h3><a href="research/video-matting.html"><span lang="en">High-resolution video portrait matting</span><span lang="zh-CN">高分辨率视频人像抠图</span></a></h3>
+      <p><span lang="en">I use local geometry to recover fine hair and soft edges while reducing flicker across video frames.</span><span lang="zh-CN">我利用局部几何结构细化人物与背景之间的透明度过渡，在保留发丝细节的同时减少运动时的边缘闪烁。</span></p>
+      <a class="more" href="research/video-matting.html"><span lang="en">View matting results</span><span lang="zh-CN">查看抠图效果</span><span class="arrow" aria-hidden="true"> →</span></a>
+    </div>
+  </article>
+</section>
+<section id="publications">
+  <h2><span lang="en">Publications</span><span lang="zh-CN">论文发表</span></h2>
+  <article class="publication">
+    <h3><a href="https://doi.org/10.26599/CVM.2025.9450490">Remote sensing tuning: A survey</a></h3>
+    <p>Dongshuo Yin, <strong>Ting-Feng Zhao</strong>, Deng-Ping Fan, Shutao Li, Bo Du, Xian Sun, Shi-Min Hu</p>
+    <p><cite>Computational Visual Media</cite> 11(5), 897–937 (2025)</p>
+    <div class="paper-links"><a href="https://doi.org/10.26599/CVM.2025.9450490"><span lang="en">Paper</span><span lang="zh-CN">论文原文</span> ↗</a><a href="https://github.com/DongshuoYin/Remote-Sensing-Tuning-A-Survey"><span lang="en">Repository</span><span lang="zh-CN">项目仓库</span> ↗</a></div>
+  </article>
+</section>
+<section id="background">
+  <h2><span lang="en">Education</span><span lang="zh-CN">教育背景</span></h2>
+  <div class="degree"><strong><span lang="en">Nankai University</span><span lang="zh-CN">南开大学 · 计算机学院</span></strong><span><span lang="en">M.Sc. in Computer Science and Technology</span><span lang="zh-CN">计算机科学与技术 · 硕士研究生</span></span><time><span lang="en">Sep 2025 – Jun 2028 (expected)</span><span lang="zh-CN">2025.09 – 2028.06（预计）</span></time></div>
+  <div class="degree"><strong><span lang="en">Nankai University</span><span lang="zh-CN">南开大学 · 计算机学院</span></strong><span><span lang="en">B.Eng. in Computer Science and Technology</span><span lang="zh-CN">计算机科学与技术 · 本科</span></span><time><span lang="en">Sep 2021 – Jun 2025</span><span lang="zh-CN">2021.09 – 2025.06</span></time></div>
+</section>
+<section id="awards">
+  <h2><span lang="en">Honors &amp; service</span><span lang="zh-CN">荣誉与学术服务</span></h2>
+  <ul class="honors">
+    <li><time>2026</time><div><a href="https://cvpr.thecvf.com/Conferences/2026/ProgramCommittee#outstanding-reviewer"><span lang="en">CVPR Outstanding Reviewer</span><span lang="zh-CN">CVPR 杰出审稿人</span></a></div></li>
+    <li><time>2026</time><div><span lang="en">Nankai University Academic Scholarship</span><span lang="zh-CN">南开大学学业奖学金</span></div></li>
+    <li><time>2025</time><div><span lang="en">Outstanding Graduate, Nankai University</span><span lang="zh-CN">南开大学优秀毕业生</span></div></li>
+    <li><time>2025</time><div><span lang="en">Outstanding Undergraduate Thesis, Nankai University</span><span lang="zh-CN">南开大学优秀本科毕业论文</span></div></li>
+    <li><time>2025</time><div><span lang="en">Mingshan Yunneng Scholarship</span><span lang="zh-CN">明善允能奖学金</span></div></li>
+    <li><time>2024</time><div><span lang="en">Nankai University Gongneng Scholarship</span><span lang="zh-CN">南开大学公能奖学金</span></div></li>
+  </ul>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 Ting-Feng Zhao</span><a href="#main"><span lang="en">Back to top</span><span lang="zh-CN">返回顶部</span> ↑</a></footer>
+</body>
+</html>

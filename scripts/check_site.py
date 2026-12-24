@@ -38,8 +38,18 @@ def main():
     assert list((ROOT / 'assets').glob('resume*.pdf')) == [ROOT / 'assets/resume.pdf'], 'Remove old CV variants'
     cl=(ROOT/'research/continual-learning.html').read_text()
     vm=(ROOT/'research/video-matting.html').read_text()
-    assert 'ongoing' in cl.lower() and 'incomplete' in cl.lower()
-    assert 'Under review' in vm and 'backbones differ' in vm
+    home = (ROOT/'index.html').read_text()
+    assert '<title>Ting-Feng Zhao@NKU</title>' in home
+    assert 'mailto:ztf@mail.nankai.edu.cn' in home
+    assert 'assets/ting-feng-zhao.jpg' in home
+    assert 'ongoing' in cl.lower() and 'before and after' in cl.lower()
+    assert 'backward transfer (BWT)' in cl
+    assert 'id="examples"' in cl and 'id="examples"' in vm
+    for current in [home, cl, vm]:
+        assert 'assets/language.js' in current and 'lang="zh-CN"' in current
+        assert '2112529@mail' not in current
+    assert (ROOT/'assets/language.js').exists()
+    assert 'Under review' in vm and 'different backbones' in vm
     assert '17.9%' in vm and '6.36' in vm
     assert not (ROOT/'CNAME').exists(), 'Unexpected custom domain'
     print(f'Validated {len(docs)} current HTML pages, metadata, assets and anchors.')

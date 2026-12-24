@@ -1,25 +1,55 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Video Portrait Matting · Ting-Feng Zhao</title><meta name="description" content="First-author video portrait matting research. Local alpha geometry, matched ablations, and qualified benchmark results."><meta name="author" content="Ting-Feng Zhao"><meta name="theme-color" content="#17614e"><link rel="canonical" href="https://nkuztf.github.io/research/video-matting.html"><meta property="og:title" content="Video Portrait Matting · Ting-Feng Zhao"><meta property="og:description" content="First-author video portrait matting research. Local alpha geometry, matched ablations, and qualified benchmark results."><meta property="og:type" content="website"><meta property="og:url" content="https://nkuztf.github.io/research/video-matting.html"><link rel="icon" type="image/png" href="../assets/portrait.png"><link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="../assets/matting.css"></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="wordmark" href="../index.html">TING-FENG ZHAO <span aria-hidden="true" style="color:var(--orange)">✳</span></a><div class="navlinks"><a href="../index.html#research">Research</a><a href="../index.html#publications">Publications</a><a href="../index.html#background">Background</a><a href="mailto:2112529@mail.nankai.edu.cn">Contact ↗</a></div></nav></header><main id="main" class="wrap"><div class="page-hero"><a class="small" href="../index.html#research">← All research</a><p class="eyebrow">Research direction 02 · First-author submission</p><h1>Video portrait matting</h1><p class="lead muted">Recovering fine alpha transitions while maintaining their consistency across video frames.</p><span class="badge amber">Submitted to CVPR 2027 · Under review</span></div><article class="page-body">
-<section id="examples" class="matte-examples" aria-labelledby="examples-title">
-<h2 id="examples-title">Matting examples</h2>
-<p>Each row shows a video frame, its predicted alpha matte and a new composite. In the matte, white keeps the foreground, black reveals the background and gray blends the two.</p>
-<div class="matte-background" role="radiogroup" aria-label="Composite background">
-  <span>Background</span>
-  <label class="mint"><input type="radio" name="backdrop" value="mint" checked>Mint</label>
-  <label class="sand"><input type="radio" name="backdrop" value="sand">Sand</label>
-  <label class="slate"><input type="radio" name="backdrop" value="slate">Slate</label>
-</div>
-<div class="matte-strip curls">
-  <span><img src="../assets/matting/curls.webp" width="900" height="900" alt="A woman with dark curls against a blue sky"><span class="caption">Input</span></span>
-  <span><img class="alpha" src="../assets/matting/curls-alpha.webp" width="900" height="900" alt="Predicted opacity along the curls, with gaps between strands"><span class="caption">Alpha</span></span>
-  <span><span class="preview"><img src="../assets/matting/curls.webp" width="900" height="900" alt="The same portrait on a solid background"></span><span class="caption">Composite</span></span>
-</div>
-<div class="matte-strip jacket">
-  <span><img src="../assets/matting/jacket.webp" width="1080" height="1080" alt="A person in a red knit hat and yellow jacket by a window"><span class="caption">Input</span></span>
-  <span><img class="alpha" src="../assets/matting/jacket-alpha.webp" width="1080" height="1080" alt="Predicted opacity around the hat, loose hair and hood"><span class="caption">Alpha</span></span>
-  <span><span class="preview"><img src="../assets/matting/jacket.webp" width="1080" height="1080" alt="The hat, hair and jacket on a solid background"></span><span class="caption">Composite</span></span>
-</div>
-<p class="small">Crops from two CRGNN evaluation clips. Each composite uses the original frame and the model’s predicted alpha.</p>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video portrait matting · Ting-Feng Zhao@NKU</title>
+  <meta name="description" content="Fine edges and temporal consistency in high-resolution video portrait matting.">
+  <meta name="author" content="Ting-Feng Zhao">
+  <meta name="theme-color" content="#1f3a68">
+  <link rel="canonical" href="https://nkuztf.github.io/research/video-matting.html">
+  <meta property="og:title" content="Video portrait matting · Ting-Feng Zhao@NKU">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nkuztf.github.io/research/video-matting.html">
+  <meta property="og:description" content="Fine edges and temporal consistency in high-resolution video portrait matting.">
+  <link rel="icon" type="image/jpeg" href="../assets/ting-feng-zhao.jpg">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/matting.css">
+  <script src="../assets/language.js"></script>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳至正文</span></a>
+<header><nav class="wrap" aria-label="Navigation"><div class="navlinks"><a href="../#research">← <span lang="en">Ting-Feng Zhao</span><span lang="zh-CN">赵廷枫</span></a></div><button class="lang" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span lang="en">中文</span><span lang="zh-CN">English</span></button></nav></header>
+<main id="main" class="wrap note">
+<h1><span lang="en">High-resolution video portrait matting</span><span lang="zh-CN">高分辨率视频人像抠图</span></h1>
+<p class="status"><span lang="en">First-author submission · CVPR 2027 · Under review</span><span lang="zh-CN">第一作者 · 已投稿 CVPR 2027 · 在审</span></p>
+<p><span lang="en">Hair and soft boundaries often flicker when a person moves. I study how local geometry helps preserve the transition between foreground and background and keep it stable across frames.</span><span lang="zh-CN">人物运动时，发丝与半透明边缘容易闪烁。我研究如何利用局部几何结构还原前景到背景的透明度过渡，并保持相邻帧之间的连贯性。</span></p>
+<section id="examples" class="matte-examples">
+  <h2><span lang="en">Video matting examples</span><span lang="zh-CN">视频抠图样例</span></h2>
+  <p><span lang="en">Each row shows a frame from a CRGNN clip, its predicted alpha matte and a composite. White in the matte keeps the foreground, black reveals the background, and gray blends the two.</span><span lang="zh-CN">每行依次展示 CRGNN 视频帧、预测透明度图与合成结果。透明度图中，白色保留前景，黑色显示背景，灰色表示两者的混合。</span></p>
+  <fieldset class="palette"><legend><span lang="en">Background</span><span lang="zh-CN">背景颜色</span></legend><label class="sky"><input type="radio" name="background" value="sky" checked><span lang="en">Blue</span><span lang="zh-CN">浅蓝</span></label><label class="sand"><input type="radio" name="background" value="sand" ><span lang="en">Sand</span><span lang="zh-CN">沙色</span></label><label class="slate"><input type="radio" name="background" value="slate" ><span lang="en">Slate</span><span lang="zh-CN">深灰</span></label></fieldset>
+  <span class="strip jacket">
+      <span><img width="900" height="900" src="../assets/matting/jacket.webp" alt="A red hat and yellow jacket"><span lang="en">Frame</span><span lang="zh-CN">原始帧</span></span>
+      <span><img width="900" height="900" class="alpha" src="../assets/matting/jacket-alpha.webp" alt="Predicted alpha matte for the hat, hair and jacket"><span lang="en">Alpha matte</span><span lang="zh-CN">透明度图</span></span>
+      <span><span class="composite"><img width="900" height="900" src="../assets/matting/jacket.webp" alt="Foreground on a new background"></span><span lang="en">Composite</span><span lang="zh-CN">合成结果</span></span>
+    </span>
+  <span class="strip curls">
+      <span><img width="900" height="900" src="../assets/matting/curls.webp" alt="A portrait with dark curly hair"><span lang="en">Frame</span><span lang="zh-CN">原始帧</span></span>
+      <span><img width="900" height="900" class="alpha" src="../assets/matting/curls-alpha.webp" alt="Predicted alpha matte along the curls"><span lang="en">Alpha matte</span><span lang="zh-CN">透明度图</span></span>
+      <span><span class="composite"><img width="900" height="900" src="../assets/matting/curls.webp" alt="Foreground on a new background"></span><span lang="en">Composite</span><span lang="zh-CN">合成结果</span></span>
+    </span>
 </section>
-<h2>From alpha values to local geometry</h2><p>Accurate pixel values and gradient magnitudes can still leave the shape of local alpha transitions underconstrained. This matters around fine hair and semi-transparent boundaries, where a plausible per-frame prediction may flicker over time.</p><p>My approach incorporates local geometric references during reconstruction, direction-sensitive spatial supervision, and constraints on inter-frame gradient evolution. The aim is to improve fine transition structure and its temporal consistency together.</p><h2>Personal contribution</h2><p>I independently carried out the method implementation, comparative experiments, controlled ablations, and manuscript writing. The study evaluates synthetic and real-world benchmarks and examines whether the loss design transfers to an existing matting model.</p><h2>Benchmark evidence</h2><p>VideoMatte, first-frame mask-guided setting. Lower is better for all three reported metrics.</p><div class="table-wrap"><table><thead><tr><th>Model</th><th>Backbone</th><th>MSE ↓</th><th>Grad ↓</th><th>dtSSD ↓</th></tr></thead><tbody><tr><td>MatAnyone 2</td><td>ResNet-50</td><td>0.28</td><td>3.45</td><td>1.15</td></tr><tr><td>This work</td><td>DINOv3-B</td><td class="good">0.23</td><td class="good">3.08</td><td class="good">1.08</td></tr><tr><td>Relative error reduction</td><td>—</td><td>17.9%</td><td>10.7%</td><td>6.1%</td></tr></tbody></table></div><p class="small">These are system-level comparisons from Table 1 of the submitted manuscript. The backbones differ. Component attribution uses the matched ablations below.</p><h2>Controlled ablation</h2><p>YouTubeMatte, auxiliary-guided setting with identical experimental settings across these variants.</p><div class="table-wrap"><table><thead><tr><th>Configuration</th><th>MSE ↓</th><th>Grad ↓</th><th>dtSSD ↓</th></tr></thead><tbody><tr><td>Baseline</td><td>0.45</td><td>6.36</td><td>1.49</td></tr><tr><td>Geometry-aware reconstruction</td><td>0.39</td><td>5.22</td><td>1.49</td></tr><tr><td>+ temporal constraint</td><td>0.36</td><td>4.50</td><td>1.41</td></tr><tr><td>+ spatial constraint (without temporal)</td><td>0.35</td><td>4.73</td><td>1.41</td></tr><tr><td>Full design</td><td class="good">0.34</td><td class="good">4.40</td><td class="good">1.37</td></tr></tbody></table></div><div class="note"><strong>What the ablation supports.</strong> Geometry-aware reconstruction primarily improves per-frame reconstruction in this comparison. Adding spatial and temporal supervision produces complementary gains, with the full configuration achieving the lowest reported errors in this ablation.</div><h2>Transfer and limitations</h2><p>Adding the spatial and temporal losses to MatAnyone under its original architecture and the same training data reduced Grad from 5.56 to 4.74 and dtSSD from 1.52 to 1.41, while MSE remained 0.51 (manuscript Table 5).</p><p>Results vary across datasets and metrics. For example, CRGNN gradient error in the guided comparison is 12.67 for this work versus 11.74 for MatAnyone 2. Better transition-region geometry also does not guarantee the lowest global absolute error.</p><details open lang="zh-CN"><summary>中文概要</summary><p>核心贡献是从 Alpha 局部几何出发，把精细结构重建、帧内方向约束和帧间变化约束结合起来。对比结果和同设置消融分别用于展示整体效果与解释组件贡献。论文为第一作者在投稿件，尚未录用。此页公开研究摘要和部分实验结果，未上传匿名审稿 PDF 或未公开模块名称。</p></details><p class="small">Source for the tables is the author's submitted manuscript, Tables 1, 2 and 5. Research summary updated December 16, 2026.</p></article></main><footer class="wrap footer"><span>© 2026 Ting-Feng Zhao · 赵廷枫</span><span>Last updated December 23, 2026 · <a href="https://github.com/nkuztf/nkuztf.github.io">Source on GitHub</a></span></footer></body></html>
+<section>
+  <h2><span lang="en">Evaluation</span><span lang="zh-CN">评测结果</span></h2>
+  <p><span lang="en">Results on VideoMatte with a first-frame foreground mask. Lower values indicate smaller errors in opacity (MSE), gradients (Grad) and temporal consistency (dtSSD).</span><span lang="zh-CN">在 VideoMatte 上使用首帧前景掩码引导。MSE、Grad 和 dtSSD 分别衡量透明度均方误差、梯度误差与时序一致性误差，均为越低越好。</span></p>
+  <table><thead><tr><th><span lang="en">Model</span><span lang="zh-CN">模型</span></th><th><span lang="en">Backbone</span><span lang="zh-CN">主干</span></th><th>MSE ↓</th><th>Grad ↓</th><th>dtSSD ↓</th></tr></thead><tbody>
+<tr><th scope="row">MatAnyone 2</th><td>ResNet-50</td><td>0.28</td><td>3.45</td><td>1.15</td></tr>
+<tr><th scope="row"><span lang="en">Our model</span><span lang="zh-CN">本方法</span></th><td>DINOv3-B</td><td>0.23</td><td>3.08</td><td>1.08</td></tr>
+</tbody><tfoot><tr><th scope="row" colspan="2"><span lang="en">Error reduction</span><span lang="zh-CN">误差降幅</span></th><td>17.9%</td><td>10.7%</td><td>6.1%</td></tr></tfoot></table>
+  <p><span lang="en">The models use different backbones. In a controlled ablation on YouTubeMatte, adding the spatial and temporal components to the baseline reduced Grad from 6.36 to 4.40 and dtSSD from 1.49 to 1.37.</span><span lang="zh-CN">两种模型的主干不同。在 YouTubeMatte 上固定主干和训练设置做消融实验时，加入空间与时间建模后，Grad 从 6.36 降至 4.40，dtSSD 从 1.49 降至 1.37。</span></p>
+  <p class="sources"><span lang="en">Tables 1 and 2 of the submitted manuscript.</span><span lang="zh-CN">数据来自在审论文的表 1 和表 2。</span></p>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 Ting-Feng Zhao</span><a href="#main"><span lang="en">Back to top</span><span lang="zh-CN">返回顶部</span> ↑</a></footer>
+</body>
+</html>
